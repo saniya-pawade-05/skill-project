@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Users - SkillSwap</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            margin: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .user-card {
+            background: #f1f2f6;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .nav {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .nav a {
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #667eea;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="users.html">Users</a>
+    </div>
+
+    <h2>All Users</h2>
+
+    <div id="userList"></div>
+
+</div>
+
+<script>
+
+// Dummy users (simulate multiple users)
+let users = JSON.parse(localStorage.getItem("allUsers")) || [];
+
+if(users.length === 0) {
+    users = ["Amit", "Priya", "Rahul", localStorage.getItem("user")];
+    localStorage.setItem("allUsers", JSON.stringify(users));
+}
+
+// Display users
+let list = document.getElementById("userList");
+
+users.forEach(user => {
+    let div = document.createElement("div");
+    div.className = "user-card";
+
+    div.innerHTML = `
+        <span>${user}</span>
+        <button onclick="chatUser('${user}')">Chat</button>
+    `;
+
+    list.appendChild(div);
+});
+
+// Go to chat
+function chatUser(user) {
+    localStorage.setItem("chatUser", user);
+    window.location.href = "chat.html";
+}
+
+</script>
+
+</body>
+</html>

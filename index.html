@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkillSwap</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd369;
+        }
+
+        .auth-buttons a {
+            margin-left: 10px;
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login {
+            background: white;
+            color: #667eea;
+        }
+
+        .register {
+            background: #ff7a18;
+            color: white;
+        }
+
+        .login:hover {
+            background: #ddd;
+        }
+
+        .register:hover {
+            background: #e56a12;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .hero-btn {
+            margin-top: 30px;
+        }
+
+        .hero-btn a {
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 16px;
+            margin: 10px;
+        }
+
+        .start {
+            background: white;
+            color: #667eea;
+        }
+
+        .dashboard {
+            background: #ff7a18;
+            color: white;
+        }
+
+        .start:hover {
+            background: #ddd;
+        }
+
+        .dashboard:hover {
+            background: #e56a12;
+        }
+
+        /* Features */
+        .features {
+            margin-top: 100px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            width: 250px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 20px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">SkillSwap</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+    </div>
+
+    <div class="auth-buttons">
+        <a href="login.html" class="login">Login</a>
+        <a href="register.html" class="register">Register</a>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero">
+    <h1>Exchange Skills, Not Money</h1>
+    <p>Learn HTML, CSS, Java, Python, Maths & more with credits</p>
+
+    <div class="hero-btn">
+        <a href="register.html" class="start">Get Started</a>
+        <a href="dashboard.html" class="dashboard">Go to Dashboard</a>
+    </div>
+</div>
+
+<!-- Features -->
+<div class="features">
+    <div class="card">
+        <h3>💡 Learn</h3>
+        <p>Master subjects like Physics, Chemistry, and Programming.</p>
+    </div>
+
+    <div class="card">
+        <h3>🎯 Teach</h3>
+        <p>Share your knowledge and earn credits.</p>
+    </div>
+
+    <div class="card">
+        <h3>💰 Credits</h3>
+        <p>Use credits to learn new skills from others.</p>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <p>© 2026 SkillSwap | Student Project</p>
+</div>
+
+</body>
+</html>

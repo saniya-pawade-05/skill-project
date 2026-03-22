@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile - SkillSwap</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            background: linear-gradient(135deg, #36d1dc, #5b86e5);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .section {
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #f1f2f6;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .nav a {
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #5b86e5;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="users.html">Users</a>
+        <a href="profile.html">Profile</a>
+    </div>
+
+    <h2>My Profile</h2>
+
+    <h3>Welcome, <span id="userName"></span></h3>
+
+    <!-- Taught Skills -->
+    <div class="section">
+        <h3>Skills You Taught</h3>
+        <div id="taughtList"></div>
+    </div>
+
+    <!-- Learned Skills -->
+    <div class="section">
+        <h3>Skills You Learned</h3>
+        <div id="learnedList"></div>
+    </div>
+
+</div>
+
+<script>
+
+let user = localStorage.getItem("user");
+document.getElementById("userName").innerText = user;
+
+// Load taught skills
+function loadTaught() {
+    let taught = JSON.parse(localStorage.getItem("taught")) || {};
+    let div = document.getElementById("taughtList");
+
+    div.innerHTML = "";
+
+    for(let skill in taught) {
+        let card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            ${skill}
+            <span>Taught to ${taught[skill]} people</span>
+        `;
+
+        div.appendChild(card);
+    }
+}
+
+// Load learned skills
+function loadLearned() {
+    let learned = JSON.parse(localStorage.getItem("learned")) || [];
+    let div = document.getElementById("learnedList");
+
+    div.innerHTML = "";
+
+    learned.forEach(skill => {
+        let card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `${skill}`;
+
+        div.appendChild(card);
+    });
+}
+
+loadTaught();
+loadLearned();
+
+</script>
+
+</body>
+</html>

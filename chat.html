@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: #ece5dd;
+        }
+
+        .chat-container {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #075e54;
+            color: white;
+            padding: 15px;
+        }
+
+        .chat-box {
+            height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .msg {
+            background: #dcf8c6;
+            padding: 8px;
+            margin: 5px;
+            border-radius: 5px;
+            width: fit-content;
+        }
+
+        .input-box {
+            display: flex;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+        }
+
+        button {
+            padding: 10px;
+            background: #075e54;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="header">
+        Chat with <span id="chatUser"></span>
+    </div>
+
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="input-box">
+        <input type="text" id="msg">
+        <button onclick="sendMsg()">Send</button>
+    </div>
+
+</div>
+
+<script>
+
+let currentUser = localStorage.getItem("user");
+let chatUser = localStorage.getItem("chatUser");
+
+document.getElementById("chatUser").innerText = chatUser;
+
+// Load chat
+function loadChat() {
+    let key = currentUser + "_" + chatUser;
+    let chats = JSON.parse(localStorage.getItem(key)) || [];
+
+    let box = document.getElementById("chatBox");
+    box.innerHTML = "";
+
+    chats.forEach(c => {
+        let div = document.createElement("div");
+        div.className = "msg";
+        div.innerText = c;
+        box.appendChild(div);
+    });
+}
+
+// Send message
+function sendMsg() {
+    let msg = document.getElementById("msg").value;
+
+    if(msg === "") return;
+
+    let key = currentUser + "_" + chatUser;
+    let chats = JSON.parse(localStorage.getItem(key)) || [];
+
+    chats.push(currentUser + ": " + msg);
+
+    localStorage.setItem(key, JSON.stringify(chats));
+
+    document.getElementById("msg").value = "";
+
+    loadChat();
+}
+
+// Load on start
+loadChat();
+
+</script>
+
+</body>
+</html>
